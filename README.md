@@ -4,7 +4,7 @@
   </a>
 </p>
 
-I'm a .NET developer based in Rio de Janeiro, Brazil, working with C#, ASP.NET Core, and Blazor. My focus is on backend development, integrations, and building maintainable systems.
+I'm a software developer based in Rio de Janeiro, Brazil, building full-stack applications with C#, ASP.NET Core, Blazor, and React.
 
 Currently, I contribute to industrial systems using .NET Framework, WCF, and NGINX, alongside React and Electron. Previously, I developed features for corporate applications used by Hospital Albert Einstein, including Microsoft Bookings integration, reporting, dashboards, user management, and internal chat.
 
