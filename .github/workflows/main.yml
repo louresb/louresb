@@ -1,52 +1,44 @@
 name: Update Profile
 
 on:
-  # run automatically every 6 hours
   schedule:
-    - cron: "0 */6 * * *" 
-  
-  # allows to manually run the job at any time
+    - cron: "0 */6 * * *"
   workflow_dispatch:
-  
-  # run on every push on the main branch
   push:
     branches:
-    - main
-    
-  
+      - main
+
+concurrency:
+  group: profile-contribution-graph
+  cancel-in-progress: false
 
 jobs:
   generate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
-      - name: Generate snake game .svg
-        uses: Platane/snk/svg-only@v3
+      - name: Generate Pac-Man contribution graphs
+        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1 # main, 2026-11-29
         with:
-          # github user name to read the contribution graph from (**required**)
-          # using action context var `github.repository_owner` or specified user
-          github_user_name: louresb
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: pacman
 
-          # list of files to generate.
-          # one file per line. Each output can be customized with options as query string.
-          #
-          #  supported options:
-          #  - palette:     A preset of color, one of [github, github-dark, github-light]
-          #  - color_snake: Color of the snake
-          #  - color_dots:  Coma separated list of dots color.
-          #                 The first one is 0 contribution, then it goes from the low contribution to the highest.
-          #                 Exactly 5 colors are expected.
-          outputs: |
-            dist/github-snake-light.svg?palette=github-light&color_snake=%234B8BBE
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=%234B8BBE
-              
-      # push the content of <build_dir> to the main branch
-      # the content will be available at https://raw.githubusercontent.com/<github_user>/<repository>/main/<file> , or as github page
-      - name: Push snake game .svg to main branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+      - name: Check generated SVGs
+        run: |
+          test -s dist/pacman-contribution-graph.svg
+          test -s dist/pacman-contribution-graph-dark.svg
+
+      - name: Publish Pac-Man SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
         with:
           target_branch: output
           build_dir: dist
+          keep_history: true
+          jekyll: false
+          commit_message: Update Pac-Man contribution graphs
         env:
-          GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
