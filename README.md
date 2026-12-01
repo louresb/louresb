@@ -8,7 +8,7 @@ I'm a software developer based in Rio de Janeiro, Brazil, building full-stack ap
 
 Currently, I contribute to industrial systems using .NET Framework, WCF, and NGINX, alongside React and Electron. Previously, I developed features for corporate applications used by Hospital Albert Einstein, including Microsoft Bookings integration, reporting, dashboards, user management, and internal chat.
 
-I completed a postgraduate specialization in .NET Systems Architecture at FIAP, where [Conexão Solidária](https://github.com/louresb/fiap-conexao-solidaria), a multitenant donation platform with deployments to AWS and Azure, was one of the winning hackathon projects. I'm now pursuing an MBA in Data Science, Artificial Intelligence and Analytics at USP/ESALQ.
+I completed a postgraduate specialization in .NET Systems Architecture at FIAP and am currently pursuing an MBA in Data Science, Artificial Intelligence and Analytics at USP.
 
 ### A few things about me
 
